@@ -2,6 +2,13 @@
 using System.Data;
 using Microsoft.Data.SqlClient;
 
+/*
+* File             : FogLightProduction.cs
+* Project          : ADV SQL Project
+* Programmers      : Deland, A.; Ducharme-Baribeau, J.; vanKooy, E.
+* First Version    : November 19 2026
+* Description      : Source for methods pertaining to production.
+*/
 namespace ManufacturingApp
 {
     internal class FogLightProduction
