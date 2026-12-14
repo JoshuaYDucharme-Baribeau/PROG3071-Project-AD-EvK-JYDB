@@ -12,9 +12,6 @@ namespace ManufacturingApp
 {
 	internal class Display
 	{
-        const string _connectionString =
-            "Server=localhost;Database=FogLightManufacturing;" +
-            "Trusted_Connection=True;TrustServerCertificate=True;";
 
         /*
         * Method     : DisplayProdSum
@@ -27,7 +24,7 @@ namespace ManufacturingApp
 		{
             try
             {
-                using SqlConnection conn = new SqlConnection(_connectionString);
+                using SqlConnection conn = DBConnector.GetConnection();
                 using SqlCommand cmd = new SqlCommand("[dbo].[ProductionSummary]", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
                 
@@ -35,7 +32,7 @@ namespace ManufacturingApp
                 using SqlDataReader reader = cmd.ExecuteReader();
 
                 UserInterface.Clear_screen();
-                Console.WriteLine("=== PRODUCTION SUMMARY ===");
+                Console.WriteLine("\n=== PRODUCTION SUMMARY ===");
 
                 if (reader.Read())
                 {
@@ -83,7 +80,7 @@ namespace ManufacturingApp
 		{
             try
             {
-                using SqlConnection conn = new SqlConnection(_connectionString);
+                using SqlConnection conn = DBConnector.GetConnection();
                 using SqlCommand cmd = new SqlCommand("[dbo].[ManufacturingLogs]", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
 
@@ -91,7 +88,7 @@ namespace ManufacturingApp
                 using SqlDataReader reader = cmd.ExecuteReader();
 
                 UserInterface.Clear_screen();
-                Console.WriteLine("=== MANUFACTURING & OPERATIONAL LOGS ===");
+                Console.WriteLine("\n=== MANUFACTURING & OPERATIONAL LOGS ===");
                 Console.WriteLine($"{"ID",-5} {"Timestamp",-21} {"Event Type",-25} {"Description"}");
                 Console.WriteLine(new string('-', 95));
 
@@ -123,7 +120,7 @@ namespace ManufacturingApp
         {
             try
             {
-                using SqlConnection conn = new SqlConnection(_connectionString);
+                using SqlConnection conn = DBConnector.GetConnection();
                 using SqlCommand cmd = new SqlCommand("[dbo].[DisplayStatus]", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
 
@@ -135,7 +132,7 @@ namespace ManufacturingApp
                     UserInterface.Clear_screen();
                 }
 
-                Console.WriteLine("=== CURRENT INVENTORY STATUS ===");
+                Console.WriteLine("\n=== CURRENT INVENTORY STATUS ===");
                 Console.WriteLine($"{"Bin Name",-16} {"Component",-12} {"Location",-14} {"Qty",-6} {"Last Updated"}");
                 Console.WriteLine(new string('-', 72));
 

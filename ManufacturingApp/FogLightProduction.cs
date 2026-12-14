@@ -13,9 +13,6 @@ namespace ManufacturingApp
 {
     internal class FogLightProduction
     {
-        const string _connectionString = 
-            "Server=localhost;Database=FogLightManufacturing;" +
-            "Trusted_Connection=True;TrustServerCertificate=True;";
 
         /*
         * Method     : ManufactureFogLight
@@ -29,7 +26,7 @@ namespace ManufacturingApp
         {
             try
             {
-                using SqlConnection conn = new SqlConnection(_connectionString);
+                using SqlConnection conn = DBConnector.GetConnection();
                 using SqlCommand cmd = new SqlCommand("[dbo].[ManufactureFogLights]", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
 
@@ -79,7 +76,7 @@ namespace ManufacturingApp
         {
             try
             {
-                using SqlConnection conn = new SqlConnection(_connectionString);
+                using SqlConnection conn = DBConnector.GetConnection();
                 using SqlCommand cmd = new SqlCommand("[dbo].[Restock]", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
 
