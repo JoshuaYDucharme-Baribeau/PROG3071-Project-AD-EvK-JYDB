@@ -65,18 +65,14 @@ namespace ManufacturingApp
                             UserInterface.Block_program(returnMsg);
                             break;
                         case '3':
-                            for (int i = 0; i < 5; i++)
+                            try
                             {
-                                try
-                                {
-                                    productionControl.ManufactureFogLight(5);
-                                }
-                                catch (Exception)
-                                {
-                                    throw;
-                                }
+                                productionControl.ManufactureFogLight(5);
                             }
-                        
+                            catch (Exception)
+                            {
+                                throw;
+                            }
                             UserInterface.Block_program(returnMsg);
                             break;
                         case '4':
