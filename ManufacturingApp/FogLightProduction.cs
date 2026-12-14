@@ -77,7 +77,7 @@ namespace ManufacturingApp
                 cmd.CommandType = CommandType.StoredProcedure;
 
                 // Params to pass between app & procedure
-                var outputMessage = new SqlParameter("@ResultMessage", SqlDbType.VarChar, 255);
+                var outputMessage = new SqlParameter("@ResultMessage", SqlDbType.VarChar, 255)
                 { Direction = ParameterDirection.Output };
                 cmd.Parameters.Add(outputMessage);
 
@@ -108,6 +108,5 @@ namespace ManufacturingApp
             }
             return;
         }
-    }
     }
 }
