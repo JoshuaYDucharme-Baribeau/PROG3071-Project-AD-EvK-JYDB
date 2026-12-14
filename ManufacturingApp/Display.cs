@@ -84,7 +84,7 @@ namespace ManufacturingApp
             try
             {
                 using SqlConnection conn = new SqlConnection(_connectionString);
-                using SqlCommand cmd = new SqlCommand("[dbo].[ManufacuringLogs]", conn);
+                using SqlCommand cmd = new SqlCommand("[dbo].[ManufacturingLogs]", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
 
                 conn.Open();
