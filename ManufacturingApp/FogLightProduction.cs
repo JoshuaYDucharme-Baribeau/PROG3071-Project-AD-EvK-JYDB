@@ -9,6 +9,13 @@ namespace ManufacturingApp
         const string _connectionString = 
             "Server=localhost;Database=FogLightManufacturing;" +
             "Trusted_Connection=True;TrustServerCertificate=True;";
+
+        /*
+        * Method     :
+        * Description:
+        * Parameters :
+        * Returns    :
+        */
         internal void ManufactureFogLight(int amount)
         {
             try
@@ -39,6 +46,12 @@ namespace ManufacturingApp
             return;
         }
 
+        /*
+        * Method     :
+        * Description:
+        * Parameters :
+        * Returns    :
+        */
         internal void Addparts()
         {
             try

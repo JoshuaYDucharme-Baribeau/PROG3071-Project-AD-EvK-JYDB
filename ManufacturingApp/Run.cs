@@ -39,7 +39,14 @@ namespace ManufacturingApp
                     switch(user_input)
                     {
                         case '1':
-                            //call method to display inventory here.
+                            try
+                            {
+                                dataDisplay.DisplayInventory();
+                            }
+                            catch (Exception)
+                            {
+                                throw;
+                            }
                         
                             UserInterface.Block_program("Press any Key to return to the menu.");
                             break;
