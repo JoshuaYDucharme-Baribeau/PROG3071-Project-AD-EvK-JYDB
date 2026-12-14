@@ -11,32 +11,47 @@ namespace ManufacturingApp
             "Trusted_Connection=True;TrustServerCertificate=True;";
 
         /*
-        * Method     :
+        * Method     : ManufactureFogLight
         * Description:
+        *   Calls ManufactureFogLights procedure.
         * Parameters :
-        * Returns    :
+        *   int amount - The number of lights to manufacture.
+        * Returns    : void.
         */
         internal void ManufactureFogLight(int amount)
         {
             try
             {
                 using SqlConnection conn = new SqlConnection(_connectionString);
-                using SqlCommand cmd = new SqlCommand("[FogLightManufacturing].[dbo].[ManufactureFogLights]", conn);
+                using SqlCommand cmd = new SqlCommand("[dbo].[ManufactureFogLights]", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
 
 
-                // Create paramaters to pass between procedure and console app
+                // Create paramaters to pass between app & procedure
                 cmd.Parameters.AddWithValue("@Quantity", amount);
-                var outputMessage = new SqlParameter("@ResultMessage", SqlDbType.VarChar, 100);
-                outputMessage.Direction = ParameterDirection.Output;
+                var outputMessage = new SqlParameter("@ResultMessage", SqlDbType.VarChar, 255)
+                { Direction = ParameterDirection.Output };
                 cmd.Parameters.Add(outputMessage);
+
+                var returnValue = new SqlParameter("@ReturnVal", SqlDbType.Int)
+                { Direction = ParameterDirection.ReturnValue };
+                cmd.Parameters.Add(returnValue);
 
                 conn.Open();
                 cmd.ExecuteNonQuery();
 
+                int resultCode = (int)(returnValue.Value ?? -2);
+                string message = outputMessage.Value?.ToString() ?? "Unknown Status";
 
-
-                UserInterface.ManufacturingSuccess(outputMessage.Value?.ToString() ?? ""); // display the output message as a string
+                if (resultCode == 0)
+                {
+                    UserInterface.Clear_screen();
+                    UserInterface.ManufacturingSuccess(message);
+                }
+                else
+                {
+                    UserInterface.ManufacturingError(message);
+                }
 
             }
             catch (SqlException ex)
@@ -47,28 +62,45 @@ namespace ManufacturingApp
         }
 
         /*
-        * Method     :
-        * Description:
-        * Parameters :
-        * Returns    :
+        * Method     : AddParts
+        * Description: 
+        *   Calls Restock procedure.
+        * Parameters : None.
+        * Returns    : void.
         */
-        internal void Addparts()
+        internal void AddParts()
         {
             try
             {
                 using SqlConnection conn = new SqlConnection(_connectionString);
-                using SqlCommand cmd = new SqlCommand("[FogLightmanufacturing].[dbo].[Restock]", conn);
+                using SqlCommand cmd = new SqlCommand("[dbo].[Restock]", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
 
                 // Params to pass between app & procedure
-                var outputMessage = new SqlParameter("@ResultMessage", SqlDbType.VarChar, 100);
-                outputMessage.Direction = ParameterDirection.Output;
+                var outputMessage = new SqlParameter("@ResultMessage", SqlDbType.VarChar, 255);
+                { Direction = ParameterDirection.Output };
                 cmd.Parameters.Add(outputMessage);
+
+                var returnValue = new SqlParameter("@ReturnVal", SqlDbType.Int)
+                { Direction = ParameterDirection.ReturnValue };
+                cmd.Parameters.Add(returnValue);
 
                 conn.Open();
                 cmd.ExecuteNonQuery();
 
-                UserInterface.ManufacturingSuccess(outputMessage.Value?.ToString() ?? ""); // Some string
+                int resultCode = (int)(returnValue.Value ?? -2);
+                string message = outputMessage.Value?.ToString() ?? "Unknown Status";
+
+                if (resultCode == 0)
+                {
+                    UserInterface.Clear_screen();
+                    UserInterface.ManufacturingSuccess("\n[Restock Successful] " + message);
+                }
+                else
+                {
+                    UserInterface.ManufacturingError(message);
+                }
+
             }
             catch (SqlException ex)
             {
@@ -76,5 +108,6 @@ namespace ManufacturingApp
             }
             return;
         }
+    }
     }
 }
