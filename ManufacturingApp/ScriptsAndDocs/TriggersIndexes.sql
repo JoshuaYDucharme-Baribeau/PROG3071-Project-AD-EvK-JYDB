@@ -24,4 +24,9 @@ End;
 Go
 
 -- Indexes
---Create Nonclustered Index ;
+Create Nonclustered Index IX_OperationLogs_Timestamp
+On dbo.OperationLogs (LogTimestamp desc) Include (EventType, LogDescription);
+
+Create Nonclustered Index IX_OperationLogd_Fails
+On dbo.OperationLogs (EventType)
+Where EventType = 'Manufacturing Failure';
