@@ -39,25 +39,25 @@ namespace ManufacturingApp
 
                 if (reader.Read())
                 {
-                    string firstLamp = reader["FirstLampManufactured"] == DBNull.Value
+                    string firstLamp = reader["FirstLamp"] == DBNull.Value
                         ? "N/A"
-                        : Convert.ToDateTime(reader["FirstLampManufactured"]).ToString("yyyy-MM-dd HH:mm:ss");
+                        : Convert.ToDateTime(reader["FirstLamp"]).ToString("yyyy-MM-dd HH:mm:ss");
 
-                    string latestLamp = reader["LatestLampManufactured"] == DBNull.Value
+                    string latestLamp = reader["LastLamp"] == DBNull.Value
                         ? "N/A"
-                        : Convert.ToDateTime(reader["LatestLampManufactured"]).ToString("yyyy-MM-dd HH:mm:ss");
+                        : Convert.ToDateTime(reader["LastLamp"]).ToString("yyyy-MM-dd HH:mm:ss");
                     
                     string dReader = reader["TotalProductionValue"]  == DBNull.Value
                         ? "N/A"
                         : Convert.ToDecimal(reader["TotalProductionValue"]).ToString("F2");
 
-                    Console.WriteLine($"Total Fog Lights Manufactured : {reader["TotalFogLightsManufactured"]}");
+                    Console.WriteLine($"Total Fog Lights Manufactured : {reader["TotalFogLights"]}");
                     Console.WriteLine($"Total Production Value        : {dReader}");
                     Console.WriteLine($"First Lamp Manufactured       : {firstLamp}");
                     Console.WriteLine($"Latest Lamp Manufactured      : {latestLamp}");
                     Console.WriteLine($"Successful Production Runs    : {reader["SuccessfulRuns"]}");
                     Console.WriteLine($"Failed Attempts               : {reader["FailedAttempts"]}");
-                    Console.WriteLine($"Total Parts Stocked (All-Time): {reader["TotalPartsStocked"]}\n");
+                    Console.WriteLine($"Total Parts Stocked (All-Time): {reader["TotalParts"]}\n");
                 }
 
                 reader.Close();
@@ -84,7 +84,7 @@ namespace ManufacturingApp
             try
             {
                 using SqlConnection conn = new SqlConnection(_connectionString);
-                using SqlCommand cmd = new SqlCommand("[dbo].[ManufacuringLogs]", conn);
+                using SqlCommand cmd = new SqlCommand("[dbo].[ManufacturingLogs]", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
 
                 conn.Open();
