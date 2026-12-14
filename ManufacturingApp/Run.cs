@@ -81,7 +81,7 @@ namespace ManufacturingApp
                         case '4':
                             try
                             {
-                                productionControl.Addparts();
+                                productionControl.AddParts();
                             }
                             catch (Exception)
                             {
