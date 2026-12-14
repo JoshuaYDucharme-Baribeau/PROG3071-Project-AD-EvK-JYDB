@@ -36,6 +36,7 @@ namespace ManufacturingApp
                     UserInterface.Display_menu();
                 
                     user_input = Char.ToLower(Console.ReadKey().KeyChar);
+                    string returnMsg = "Press and Key to return to the menu.";
                     switch(user_input)
                     {
                         case '1':
@@ -48,7 +49,7 @@ namespace ManufacturingApp
                                 throw;
                             }
                         
-                            UserInterface.Block_program("Press any Key to return to the menu.");
+                            UserInterface.Block_program(returnMsg);
                             break;
 
                         case '2':
@@ -61,7 +62,7 @@ namespace ManufacturingApp
                                 throw;
                             }
 
-                            UserInterface.Block_program("Press any Key to return to the menu.");
+                            UserInterface.Block_program(returnMsg);
                             break;
                         case '3':
                             for (int i = 0; i < 5; i++)
@@ -76,7 +77,7 @@ namespace ManufacturingApp
                                 }
                             }
                         
-                            UserInterface.Block_program("Press any Key to return to the menu.");
+                            UserInterface.Block_program(returnMsg);
                             break;
                         case '4':
                             try
@@ -88,7 +89,7 @@ namespace ManufacturingApp
                                 throw;
                             }
 
-                            UserInterface.Block_program("Press any Key to return to the menu.");
+                            UserInterface.Block_program(returnMsg);
                             break;
                         case '5':
                             try
@@ -100,7 +101,7 @@ namespace ManufacturingApp
                                 throw;
                             }
 
-                            UserInterface.Block_program("Press any Key to return to the menu.");
+                            UserInterface.Block_program(returnMsg);
                             break;
 
                         case '6':
@@ -113,7 +114,7 @@ namespace ManufacturingApp
                                 throw;
                             }
 
-                            UserInterface.Block_program("Press any Key to return to the menu.");
+                            UserInterface.Block_program(returnMsg);
                             break;
 
                         case '7':
@@ -136,7 +137,7 @@ namespace ManufacturingApp
 
                         default:
                             UserInterface.Display_message("\nInvalid selection. Choose an operation by pressing one of the listed digits.");
-                            UserInterface.Block_program("Press any Key to return to the menu.");
+                            UserInterface.Block_program(returnMsg);
                             break;
                     }
                 }
