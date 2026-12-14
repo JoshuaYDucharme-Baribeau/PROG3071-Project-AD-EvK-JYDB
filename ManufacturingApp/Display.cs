@@ -46,10 +46,13 @@ namespace ManufacturingApp
                     string latestLamp = reader["LatestLampManufactured"] == DBNull.Value
                         ? "N/A"
                         : Convert.ToDateTime(reader["LatestLampManufactured"]).ToString("yyyy-MM-dd HH:mm:ss");
-                    int dReader = Convert.ToDecimal(reader);
+                    
+                    string dReader = reader["TotalProductionValue"]  == DBNull.Value
+                        ? "N/A"
+                        : Convert.ToDecimal(reader["TotalProductionValue"]).ToString("F2");
 
                     Console.WriteLine($"Total Fog Lights Manufactured : {reader["TotalFogLightsManufactured"]}");
-                    Console.WriteLine($"Total Production Value        : {dReader["TotalProductionValue"]):F2}");
+                    Console.WriteLine($"Total Production Value        : {dReader}");
                     Console.WriteLine($"First Lamp Manufactured       : {firstLamp}");
                     Console.WriteLine($"Latest Lamp Manufactured      : {latestLamp}");
                     Console.WriteLine($"Successful Production Runs    : {reader["SuccessfulRuns"]}");
@@ -60,7 +63,7 @@ namespace ManufacturingApp
                 reader.Close();
 
                 // Current inventory in bins
-                DisplayInventoryStatus(clearScreen: false);
+                DisplayInventory(clearScreen: false);
             }
             catch (SqlException ex)
             {
@@ -116,7 +119,7 @@ namespace ManufacturingApp
         * Parameters : None.
         * Returns    : void.
         */
-        internal void DisplayInventory()
+        internal void DisplayInventory(bool clearScreen)
         {
             try
             {

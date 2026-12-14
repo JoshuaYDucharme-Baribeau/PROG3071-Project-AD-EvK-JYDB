@@ -41,7 +41,7 @@ namespace ManufacturingApp
                         case '1':
                             try
                             {
-                                dataDisplay.DisplayInventory();
+                                dataDisplay.DisplayInventory(false);
                             }
                             catch (Exception)
                             {
