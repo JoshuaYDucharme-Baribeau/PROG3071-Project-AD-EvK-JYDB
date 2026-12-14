@@ -112,11 +112,6 @@ BEGIN
         INSERT INTO dbo.OperationLogs (EventType, LogDescription)
         VALUES ('Inventory Update', @ResultMessage);
 
-        INSERT INTO dbo.OperationLogs (EventType, LogDescription)
-        SELECT 'Bin Emptied', BinName + ' has been emptied!'
-        FROM dbo.InventoryBin
-        WHERE CurrentQuantity = 0;
-
         COMMIT TRANSACTION;
         RETURN 0;
     END TRY
