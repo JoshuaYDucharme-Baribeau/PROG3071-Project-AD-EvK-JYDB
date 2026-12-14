@@ -1,7 +1,13 @@
 ﻿using System;
 using System.Data;
 using Microsoft.Data.SqlClient;
-
+/*
+* File             : Display.cs
+* Project          : ADV SQL Project
+* Programmers      : Deland, A.; Ducharme-Baribeau, J.; vanKooy, E.
+* First Version    : November 20 2026
+* Description      : Source for methods pertaining to data displays.
+*/
 namespace ManufacturingApp
 {
 	internal class Display
