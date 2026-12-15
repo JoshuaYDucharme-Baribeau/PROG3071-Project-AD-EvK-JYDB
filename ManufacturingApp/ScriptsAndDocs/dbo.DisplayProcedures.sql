@@ -33,6 +33,9 @@ As
 Begin
 	Set Nocount On;
 
+	Select LogID, EventType, LogDescription, LogTimestamp
 
+	From dbo.OperationLogs
+	Order By LogTimestamp Desc;
 End;
 Go
